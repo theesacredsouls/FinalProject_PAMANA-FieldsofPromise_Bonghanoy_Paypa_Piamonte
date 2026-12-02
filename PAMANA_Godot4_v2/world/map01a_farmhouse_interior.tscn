@@ -1,0 +1,694 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://world/map01a_farmhouse_interior.gd" id="1_int"]
+[ext_resource type="TileSet" path="res://art/map01a/10_interior/interior_tileset.tres" id="2_tileset"]
+[ext_resource type="PackedScene" path="res://player/map_explorer_player.tscn" id="3_player"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/rug_banig_red.png" id="3_xiyq4"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/rug_banig_blue.png" id="4_vh8dk"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/rug_oval_banig.png" id="5_3otp0"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/rug_banig_plain.png" id="5_uny3f"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/rug_runner_warm.png" id="6_c2osv"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/window_curtain.png" id="6_dc77l"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/scattered_papers.png" id="6_xiyq4"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/family_photo.png" id="7_83544"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/painting_farm.png" id="8_i6q3f"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/window_capiz.png" id="9_bu814"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/kitchen_rack.png" id="9_iajvv"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/santo_frame.png" id="9_xiyq4"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/hanging_garlic_corn.png" id="10_bok8x"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/bed_damaged.png" id="11_bsa5g"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/hanging_plant_green.png" id="11_nslb1"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/home_altar.png" id="12_8ro0e"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/hanging_plant_pink.png" id="13_4eig3"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/desk_disturbed.png" id="13_klv1n"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/chest_wood.png" id="14_w3yy3"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/stool_wood.png" id="15_vh8dk"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/table_dining.png" id="16_5hmik"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/crucifix_wall.png" id="16_dxf6l"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/shelf_jars.png" id="16_nd8kj"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/chair_wood.png" id="17_3otp0"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/prep_counter.png" id="19_iajvv"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/painting_bahay.png" id="19_qoiud"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/cabinet_damaged.png" id="19_vh8dk"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/wall_towels.png" id="20_el2td"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/banga_jar.png" id="20_nslb1"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/walis_tambo.png" id="21_4eig3"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/potted_indoor_pink.png" id="22_dxf6l"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/basket_laundry_int.png" id="22_ickx6"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/kalan_stove.png" id="22_nd8kj"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/potted_indoor_green.png" id="23_dc77l"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/books_stack_int.png" id="26_4ruh1"]
+[ext_resource type="Script" path="res://player/map_explorer_player.gd" id="29_lx0le"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/firewood_bundle_int.png" id="32_2k4gn"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/mortar_pestle_int.png" id="35_lx0le"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/rice_basket_int.png" id="36_0bqer"]
+[ext_resource type="Texture2D" path="res://art/map01a/10_interior/salakot_hat_int.png" id="40_c6j5r"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_3otp0"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_c2osv"]
+colors = PackedColorArray(1, 0.76, 0.34, 0.28, 1, 0.76, 0.34, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_iajvv"]
+gradient = SubResource("Gradient_c2osv")
+width = 92
+height = 92
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_nslb1"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_4eig3"]
+colors = PackedColorArray(1, 0.48, 0.18, 0.24, 1, 0.48, 0.18, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dxf6l"]
+gradient = SubResource("Gradient_4eig3")
+width = 80
+height = 80
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_qoiud"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_el2td"]
+colors = PackedColorArray(1, 0.88, 0.5, 0.22, 1, 0.88, 0.5, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ickx6"]
+gradient = SubResource("Gradient_el2td")
+width = 54
+height = 54
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="RectangleShape2D" id="Shape_wall_h"]
+size = Vector2(384, 24)
+
+[sub_resource type="RectangleShape2D" id="Shape_wall_v"]
+size = Vector2(20, 240)
+
+[sub_resource type="RectangleShape2D" id="Shape_bed"]
+size = Vector2(58, 66)
+
+[sub_resource type="RectangleShape2D" id="Shape_table"]
+size = Vector2(80, 36)
+
+[sub_resource type="RectangleShape2D" id="Shape_desk"]
+size = Vector2(74, 38)
+
+[sub_resource type="RectangleShape2D" id="Shape_kalan"]
+size = Vector2(136, 34)
+
+[sub_resource type="RectangleShape2D" id="Shape_altar"]
+size = Vector2(54, 24)
+
+[sub_resource type="RectangleShape2D" id="Shape_chest"]
+size = Vector2(42, 20)
+
+[sub_resource type="RectangleShape2D" id="Shape_cabinet"]
+size = Vector2(44, 36)
+
+[sub_resource type="RectangleShape2D" id="Shape_exit"]
+size = Vector2(54, 22)
+
+[node name="Map01AFarmhouseInterior" type="Node2D" unique_id=20278866]
+y_sort_enabled = true
+script = ExtResource("1_int")
+
+[node name="WorldModulate" type="CanvasModulate" parent="." unique_id=699283887]
+color = Color(0.92685705, 0.85687613, 0.7854857, 1)
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=1060596424]
+z_index = -20
+offset_left = -300.0
+offset_top = -220.0
+offset_right = 700.0
+offset_bottom = 500.0
+color = Color(0.075, 0.141, 0.11, 1)
+
+[node name="InteriorTileMap" type="TileMapLayer" parent="." unique_id=993749561]
+z_index = -10
+texture_filter = 1
+scale = Vector2(0.5, 0.5)
+tile_map_data = PackedByteArray("AAAAAAAAAAAEAAAAAAABAAAAAAAFAAAAAAACAAAAAAAFAAAAAAADAAAAAAAEAAAAAAAEAAAAAAAFAAAAAAAFAAAAAAAFAAAAAAAGAAAAAAAEAAAAAAAHAAAAAAAFAAAAAAAIAAAAAAAFAAAAAAAJAAAAAAAEAAAAAAAKAAAAAAAFAAAAAAALAAAAAAAFAAAAAAAMAAAAAAAEAAAAAAANAAAAAAAFAAAAAAAOAAAAAAAFAAAAAAAPAAAAAAAEAAAAAAAQAAAAAAAFAAAAAAARAAAAAAAFAAAAAAASAAAAAAAEAAAAAAATAAAAAAAFAAAAAAAUAAAAAAAFAAAAAAAVAAAAAAAEAAAAAAAWAAAAAAAFAAAAAAAXAAAAAAAFAAAAAAAAAAEAAAAEAAAAAAABAAEAAAAFAAAAAAACAAEAAAAFAAAAAAADAAEAAAAEAAAAAAAEAAEAAAAFAAAAAAAFAAEAAAAGAAAAAAAGAAEAAAAEAAAAAAAHAAEAAAAFAAAAAAAIAAEAAAAFAAAAAAAJAAEAAAAEAAAAAAAKAAEAAAAFAAAAAAALAAEAAAAFAAAAAAAMAAEAAAAEAAAAAAANAAEAAAAFAAAAAAAOAAEAAAAFAAAAAAAPAAEAAAAEAAAAAAAQAAEAAAAFAAAAAAARAAEAAAAFAAAAAAASAAEAAAAGAAAAAAATAAEAAAAFAAAAAAAUAAEAAAAFAAAAAAAVAAEAAAAEAAAAAAAWAAEAAAAFAAAAAAAXAAEAAAAFAAAAAAAAAAIAAAAEAAAAAAABAAIAAAAFAAAAAAACAAIAAAAFAAAAAAADAAIAAAAEAAAAAAAEAAIAAAAFAAAAAAAFAAIAAAAFAAAAAAAGAAIAAAAEAAAAAAAHAAIAAAAFAAAAAAAIAAIAAAAFAAAAAAAJAAIAAAAEAAAAAAAKAAIAAAAFAAAAAAALAAIAAAAFAAAAAAAMAAIAAAAEAAAAAAANAAIAAAAFAAAAAAAOAAIAAAAFAAAAAAAPAAIAAAAEAAAAAAAQAAIAAAAFAAAAAAARAAIAAAAFAAAAAAASAAIAAAAEAAAAAAATAAIAAAAFAAAAAAAUAAIAAAAFAAAAAAAVAAIAAAAEAAAAAAAWAAIAAAAFAAAAAAAXAAIAAAAFAAAAAAAAAAMAAAABAAAAAAABAAMAAAAAAAAAAAACAAMAAAABAAAAAAADAAMAAAAAAAAAAAAEAAMAAAABAAAAAAAFAAMAAAAAAAAAAAAGAAMAAAABAAAAAAAHAAMAAAAAAAAAAAAIAAMAAAABAAAAAAAJAAMAAAAAAAAAAAAKAAMAAAABAAAAAAALAAMAAAAAAAAAAAAMAAMAAAABAAAAAAANAAMAAAAAAAAAAAAOAAMAAAABAAAAAAAPAAMAAAAAAAAAAAAQAAMAAAABAAAAAAARAAMAAAAAAAAAAAASAAMAAAABAAAAAAATAAMAAAAAAAAAAAAUAAMAAAABAAAAAAAVAAMAAAAAAAAAAAAWAAMAAAABAAAAAAAXAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAABAAQAAAABAAAAAAACAAQAAAACAAAAAAADAAQAAAACAAAAAAAEAAQAAAACAAAAAAAFAAQAAAACAAAAAAAGAAQAAAACAAAAAAAHAAQAAAACAAAAAAAIAAQAAAACAAAAAAAJAAQAAAABAAAAAAAKAAQAAAAAAAAAAAALAAQAAAABAAAAAAAMAAQAAAAAAAAAAAANAAQAAAABAAAAAAAOAAQAAAAAAAAAAAAPAAQAAAABAAAAAAAQAAQAAAAAAAAAAAARAAQAAAABAAAAAAASAAQAAAAAAAAAAAATAAQAAAABAAAAAAAUAAQAAAAAAAAAAAAVAAQAAAABAAAAAAAWAAQAAAAAAAAAAAAXAAQAAAABAAAAAAAAAAUAAAABAAAAAAABAAUAAAAAAAAAAAACAAUAAAACAAAAAAADAAUAAAACAAAAAAAEAAUAAAACAAAAAAAFAAUAAAACAAAAAAAGAAUAAAACAAAAAAAHAAUAAAACAAAAAAAIAAUAAAACAAAAAAAJAAUAAAAAAAAAAAAKAAUAAAABAAAAAAALAAUAAAAAAAAAAAAMAAUAAAABAAAAAAANAAUAAAAAAAAAAAAOAAUAAAABAAAAAAAPAAUAAAAAAAAAAAAQAAUAAAABAAAAAAARAAUAAAAAAAAAAAASAAUAAAABAAAAAAATAAUAAAAAAAAAAAAUAAUAAAABAAAAAAAVAAUAAAAAAAAAAAAWAAUAAAABAAAAAAAXAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAABAAYAAAABAAAAAAACAAYAAAACAAAAAAADAAYAAAACAAAAAAAEAAYAAAACAAAAAAAFAAYAAAACAAAAAAAGAAYAAAACAAAAAAAHAAYAAAACAAAAAAAIAAYAAAACAAAAAAAJAAYAAAABAAAAAAAKAAYAAAAAAAAAAAALAAYAAAABAAAAAAAMAAYAAAAAAAAAAAANAAYAAAABAAAAAAAOAAYAAAAAAAAAAAAPAAYAAAABAAAAAAAQAAYAAAAAAAAAAAARAAYAAAABAAAAAAASAAYAAAAAAAAAAAATAAYAAAABAAAAAAAUAAYAAAAAAAAAAAAVAAYAAAABAAAAAAAWAAYAAAAAAAAAAAAXAAYAAAABAAAAAAAAAAcAAAABAAAAAAABAAcAAAAAAAAAAAACAAcAAAACAAAAAAADAAcAAAACAAAAAAAEAAcAAAACAAAAAAAFAAcAAAACAAAAAAAGAAcAAAACAAAAAAAHAAcAAAACAAAAAAAIAAcAAAACAAAAAAAJAAcAAAAAAAAAAAAKAAcAAAABAAAAAAALAAcAAAAAAAAAAAAMAAcAAAABAAAAAAANAAcAAAAAAAAAAAAOAAcAAAABAAAAAAAPAAcAAAAAAAAAAAAQAAcAAAABAAAAAAARAAcAAAAAAAAAAAASAAcAAAABAAAAAAATAAcAAAAAAAAAAAAUAAcAAAABAAAAAAAVAAcAAAAAAAAAAAAWAAcAAAABAAAAAAAXAAcAAAAAAAAAAAAAAAgAAAAAAAAAAAABAAgAAAABAAAAAAACAAgAAAACAAAAAAADAAgAAAACAAAAAAAEAAgAAAACAAAAAAAFAAgAAAACAAAAAAAGAAgAAAACAAAAAAAHAAgAAAACAAAAAAAIAAgAAAACAAAAAAAJAAgAAAABAAAAAAAKAAgAAAAAAAAAAAALAAgAAAABAAAAAAAMAAgAAAAAAAAAAAANAAgAAAABAAAAAAAOAAgAAAAAAAAAAAAPAAgAAAABAAAAAAAQAAgAAAAAAAAAAAARAAgAAAABAAAAAAASAAgAAAAAAAAAAAATAAgAAAABAAAAAAAUAAgAAAAAAAAAAAAVAAgAAAABAAAAAAAWAAgAAAAAAAAAAAAXAAgAAAABAAAAAAAAAAkAAAABAAAAAAABAAkAAAAAAAAAAAACAAkAAAABAAAAAAADAAkAAAAAAAAAAAAEAAkAAAABAAAAAAAFAAkAAAAAAAAAAAAGAAkAAAABAAAAAAAHAAkAAAAAAAAAAAAIAAkAAAABAAAAAAAJAAkAAAAAAAAAAAAKAAkAAAABAAAAAAALAAkAAAAAAAAAAAAMAAkAAAABAAAAAAANAAkAAAAAAAAAAAAOAAkAAAABAAAAAAAPAAkAAAAAAAAAAAAQAAkAAAABAAAAAAARAAkAAAAAAAAAAAASAAkAAAABAAAAAAATAAkAAAAAAAAAAAAUAAkAAAABAAAAAAAVAAkAAAAAAAAAAAAWAAkAAAABAAAAAAAXAAkAAAAAAAAAAAAAAAoAAAAAAAAAAAABAAoAAAABAAAAAAACAAoAAAAAAAAAAAADAAoAAAABAAAAAAAEAAoAAAAAAAAAAAAFAAoAAAABAAAAAAAGAAoAAAAAAAAAAAAHAAoAAAABAAAAAAAIAAoAAAAAAAAAAAAJAAoAAAABAAAAAAAKAAoAAAAAAAAAAAALAAoAAAABAAAAAAAMAAoAAAAAAAAAAAANAAoAAAABAAAAAAAOAAoAAAAAAAAAAAAPAAoAAAABAAAAAAAQAAoAAAAAAAAAAAARAAoAAAABAAAAAAASAAoAAAAAAAAAAAATAAoAAAABAAAAAAAUAAoAAAAAAAAAAAAVAAoAAAABAAAAAAAWAAoAAAAAAAAAAAAXAAoAAAABAAAAAAAAAAsAAAABAAAAAAABAAsAAAAAAAAAAAACAAsAAAABAAAAAAADAAsAAAAAAAAAAAAEAAsAAAABAAAAAAAFAAsAAAAAAAAAAAAGAAsAAAABAAAAAAAHAAsAAAAAAAAAAAAIAAsAAAABAAAAAAAJAAsAAAAAAAAAAAAKAAsAAAABAAAAAAALAAsAAAAAAAAAAAAMAAsAAAABAAAAAAANAAsAAAAAAAAAAAAOAAsAAAABAAAAAAAPAAsAAAAAAAAAAAAQAAsAAAABAAAAAAARAAsAAAAAAAAAAAASAAsAAAABAAAAAAATAAsAAAAAAAAAAAAUAAsAAAABAAAAAAAVAAsAAAAAAAAAAAAWAAsAAAABAAAAAAAXAAsAAAAAAAAAAAAAAAwAAAAAAAAAAAABAAwAAAABAAAAAAACAAwAAAAAAAAAAAADAAwAAAABAAAAAAAEAAwAAAAAAAAAAAAFAAwAAAABAAAAAAAGAAwAAAAAAAAAAAAHAAwAAAABAAAAAAAIAAwAAAAAAAAAAAAJAAwAAAABAAAAAAAKAAwAAAAAAAAAAAALAAwAAAABAAAAAAAMAAwAAAAAAAAAAAANAAwAAAABAAAAAAAOAAwAAAAAAAAAAAAPAAwAAAABAAAAAAAQAAwAAAAAAAAAAAARAAwAAAABAAAAAAASAAwAAAAAAAAAAAATAAwAAAABAAAAAAAUAAwAAAAAAAAAAAAVAAwAAAABAAAAAAAWAAwAAAAAAAAAAAAXAAwAAAABAAAAAAAAAA0AAAABAAAAAAABAA0AAAAAAAAAAAACAA0AAAABAAAAAAADAA0AAAAAAAAAAAAEAA0AAAABAAAAAAAFAA0AAAAAAAAAAAAGAA0AAAABAAAAAAAHAA0AAAAAAAAAAAAIAA0AAAABAAAAAAAJAA0AAAAAAAAAAAAKAA0AAAABAAAAAAALAA0AAAAAAAAAAAAMAA0AAAABAAAAAAANAA0AAAAAAAAAAAAOAA0AAAABAAAAAAAPAA0AAAAAAAAAAAAQAA0AAAABAAAAAAARAA0AAAAAAAAAAAASAA0AAAABAAAAAAATAA0AAAAAAAAAAAAUAA0AAAABAAAAAAAVAA0AAAAAAAAAAAAWAA0AAAABAAAAAAAXAA0AAAAAAAAAAAAAAA4AAAAAAAAAAAABAA4AAAABAAAAAAACAA4AAAAAAAAAAAADAA4AAAABAAAAAAAEAA4AAAAAAAAAAAAFAA4AAAABAAAAAAAGAA4AAAAAAAAAAAAHAA4AAAABAAAAAAAIAA4AAAAAAAAAAAAJAA4AAAABAAAAAAAKAA4AAAAAAAAAAAALAA4AAAABAAAAAAAMAA4AAAAAAAAAAAANAA4AAAABAAAAAAAOAA4AAAAAAAAAAAAPAA4AAAABAAAAAAAQAA4AAAAAAAAAAAARAA4AAAABAAAAAAASAA4AAAAAAAAAAAATAA4AAAABAAAAAAAUAA4AAAAAAAAAAAAVAA4AAAABAAAAAAAWAA4AAAAAAAAAAAAXAA4AAAABAAAAAAA=")
+tile_set = ExtResource("2_tileset")
+
+[node name="InteriorProps" type="Node2D" parent="." unique_id=1417814227]
+y_sort_enabled = true
+
+[node name="01_RugsAndFloor" type="Node2D" parent="InteriorProps" unique_id=2075420058]
+y_sort_enabled = true
+
+[node name="RugDining" type="Sprite2D" parent="InteriorProps/01_RugsAndFloor" unique_id=1660638630]
+z_index = -7
+texture_filter = 1
+position = Vector2(182, 134)
+texture = ExtResource("3_xiyq4")
+
+[node name="RugBed" type="Sprite2D" parent="InteriorProps/01_RugsAndFloor" unique_id=278862737]
+z_index = -7
+texture_filter = 1
+position = Vector2(88, 102)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("4_vh8dk")
+
+[node name="RugKitchen" type="Sprite2D" parent="InteriorProps/01_RugsAndFloor" unique_id=1897663986]
+z_index = -7
+texture_filter = 1
+position = Vector2(88, 178)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("5_3otp0")
+
+[node name="RugDesk" type="Sprite2D" parent="InteriorProps/01_RugsAndFloor" unique_id=1815446518]
+z_index = -7
+texture_filter = 1
+position = Vector2(318, 114)
+scale = Vector2(0.84, 0.84)
+texture = ExtResource("6_c2osv")
+
+[node name="DoorMat" type="Sprite2D" parent="InteriorProps/01_RugsAndFloor" unique_id=1238833079]
+z_index = -6
+texture_filter = 1
+position = Vector2(192, 224)
+scale = Vector2(0.56, 0.56)
+texture = ExtResource("5_uny3f")
+
+[node name="SunBeamLeft" type="Polygon2D" parent="InteriorProps/01_RugsAndFloor" unique_id=1299682131]
+z_index = -5
+color = Color(1, 0.93, 0.68, 0.13)
+polygon = PackedVector2Array(82, 42, 110, 42, 126, 98, 74, 98)
+
+[node name="SunBeamRight" type="Polygon2D" parent="InteriorProps/01_RugsAndFloor" unique_id=1186860031]
+z_index = -5
+color = Color(1, 0.93, 0.68, 0.13)
+polygon = PackedVector2Array(272, 42, 304, 42, 320, 94, 264, 94)
+
+[node name="DoorSunThreshold" type="Polygon2D" parent="InteriorProps/01_RugsAndFloor" unique_id=1057622153]
+z_index = -6
+color = Color(1, 0.92, 0.66, 0.22)
+polygon = PackedVector2Array(170, 214, 214, 214, 220, 242, 164, 242)
+
+[node name="InteriorSunDust" type="CPUParticles2D" parent="InteriorProps/01_RugsAndFloor" unique_id=501131397]
+z_index = 9
+position = Vector2(192, 120)
+amount = 14
+lifetime = 5.5
+preprocess = 2.0
+emission_shape = 3
+emission_rect_extents = Vector2(160, 80)
+direction = Vector2(0.4, 0.25)
+spread = 35.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 3.0
+initial_velocity_max = 7.0
+scale_amount_max = 1.8
+color = Color(1, 0.95, 0.72, 0.3)
+
+[node name="TrimTopOuter" type="Polygon2D" parent="InteriorProps/01_RugsAndFloor" unique_id=1951156026]
+z_index = 12
+color = Color(0.23137255, 0.13725491, 0.07058824, 1)
+polygon = PackedVector2Array(-6, -6, 390, -6, 390, 2, -6, 2)
+
+[node name="TrimTopInner" type="Polygon2D" parent="InteriorProps/01_RugsAndFloor" unique_id=564520152]
+z_index = 12
+color = Color(0.4862745, 0.3019608, 0.15686275, 1)
+polygon = PackedVector2Array(-2, -2, 386, -2, 386, 2, -2, 2)
+
+[node name="TrimLeftOuter" type="Polygon2D" parent="InteriorProps/01_RugsAndFloor" unique_id=948323847]
+z_index = 12
+color = Color(0.23137255, 0.13725491, 0.07058824, 1)
+polygon = PackedVector2Array(-6, 0, 2, 0, 2, 246, -6, 246)
+
+[node name="TrimLeftInner" type="Polygon2D" parent="InteriorProps/01_RugsAndFloor" unique_id=1068320669]
+z_index = 12
+color = Color(0.4862745, 0.3019608, 0.15686275, 1)
+polygon = PackedVector2Array(-2, 0, 2, 0, 2, 242, -2, 242)
+
+[node name="TrimRightOuter" type="Polygon2D" parent="InteriorProps/01_RugsAndFloor" unique_id=870761255]
+z_index = 12
+color = Color(0.23137255, 0.13725491, 0.07058824, 1)
+polygon = PackedVector2Array(382, 0, 390, 0, 390, 246, 382, 246)
+
+[node name="TrimRightInner" type="Polygon2D" parent="InteriorProps/01_RugsAndFloor" unique_id=191868162]
+z_index = 12
+color = Color(0.4862745, 0.3019608, 0.15686275, 1)
+polygon = PackedVector2Array(382, 0, 386, 0, 386, 242, 382, 242)
+
+[node name="TrimBotLOuter" type="Polygon2D" parent="InteriorProps/01_RugsAndFloor" unique_id=1704469556]
+z_index = 12
+color = Color(0.23137255, 0.13725491, 0.07058824, 1)
+polygon = PackedVector2Array(-6, 236, 168, 236, 168, 246, -6, 246)
+
+[node name="TrimBotLInner" type="Polygon2D" parent="InteriorProps/01_RugsAndFloor" unique_id=987336920]
+z_index = 12
+color = Color(0.4862745, 0.3019608, 0.15686275, 1)
+polygon = PackedVector2Array(-2, 236, 166, 236, 166, 241, -2, 241)
+
+[node name="TrimBotROuter" type="Polygon2D" parent="InteriorProps/01_RugsAndFloor" unique_id=1628411181]
+z_index = 12
+color = Color(0.23137255, 0.13725491, 0.07058824, 1)
+polygon = PackedVector2Array(216, 236, 390, 236, 390, 246, 216, 246)
+
+[node name="TrimBotRInner" type="Polygon2D" parent="InteriorProps/01_RugsAndFloor" unique_id=866455987]
+z_index = 12
+color = Color(0.4862745, 0.3019608, 0.15686275, 1)
+polygon = PackedVector2Array(218, 236, 386, 236, 386, 241, 218, 241)
+
+[node name="ShBed" type="Polygon2D" parent="InteriorProps/01_RugsAndFloor" unique_id=1440549666]
+z_index = -6
+position = Vector2(54, 100)
+color = Color(0.1, 0.05, 0.02, 0.24)
+polygon = PackedVector2Array(30, 0, 25.980762, 5, 15, 8.6602545, 1.8369095e-15, 10, -15, 8.6602545, -25.980762, 5, -30, 1.2246064e-15, -25.980762, -5, -15, -8.6602545, -5.5107286e-15, -10, 15, -8.6602545, 25.980762, -5)
+
+[node name="ShTable" type="Polygon2D" parent="InteriorProps/01_RugsAndFloor" unique_id=1508415150]
+z_index = -6
+position = Vector2(182, 144)
+color = Color(0.1, 0.05, 0.02, 0.24)
+polygon = PackedVector2Array(40, 0, 34.641018, 5, 20, 8.6602545, 2.4492127e-15, 10, -20, 8.6602545, -34.641018, 5, -40, 1.2246064e-15, -34.641018, -5, -20, -8.6602545, -7.347638e-15, -10, 20, -8.6602545, 34.641018, -5)
+
+[node name="ShDesk" type="Polygon2D" parent="InteriorProps/01_RugsAndFloor" unique_id=813362308]
+z_index = -6
+position = Vector2(322, 98)
+color = Color(0.1, 0.05, 0.02, 0.24)
+polygon = PackedVector2Array(36, 0, 31.176914, 5, 18, 8.6602545, 2.2042914e-15, 10, -18, 8.6602545, -31.176914, 5, -36, 1.2246064e-15, -31.176914, -5, -18, -8.6602545, -6.6128743e-15, -10, 18, -8.6602545, 31.176914, -5)
+
+[node name="ShKalan" type="Polygon2D" parent="InteriorProps/01_RugsAndFloor" unique_id=597118747]
+z_index = -6
+position = Vector2(54, 208)
+color = Color(0.1, 0.05, 0.02, 0.24)
+polygon = PackedVector2Array(28, 0, 24.24871, 4, 14, 6.928203, 1.7144489e-15, 8, -14, 6.928203, -24.24871, 4, -28, 9.796851e-16, -24.24871, -4, -14, -6.928203, -5.1433467e-15, -8, 14, -6.928203, 24.24871, -4)
+
+[node name="ShCounter" type="Polygon2D" parent="InteriorProps/01_RugsAndFloor" unique_id=1969838]
+z_index = -6
+position = Vector2(114, 208)
+color = Color(0.1, 0.05, 0.02, 0.24)
+polygon = PackedVector2Array(32, 0, 27.712812, 4, 16, 6.928203, 1.9593702e-15, 8, -16, 6.928203, -27.712812, 4, -32, 9.796851e-16, -27.712812, -4, -16, -6.928203, -5.8781105e-15, -8, 16, -6.928203, 27.712812, -4)
+
+[node name="ShAltar" type="Polygon2D" parent="InteriorProps/01_RugsAndFloor" unique_id=2104213925]
+z_index = -6
+position = Vector2(244, 58)
+color = Color(0.1, 0.05, 0.02, 0.24)
+polygon = PackedVector2Array(26, 0, 22.51666, 3.5, 13, 6.0621777, 1.5919883e-15, 7, -13, 6.0621777, -22.51666, 3.5, -26, 8.5722445e-16, -22.51666, -3.5, -13, -6.0621777, -4.7759648e-15, -7, 13, -6.0621777, 22.51666, -3.5)
+
+[node name="ShChest" type="Polygon2D" parent="InteriorProps/01_RugsAndFloor" unique_id=669539610]
+z_index = -6
+position = Vector2(346, 148)
+color = Color(0.1, 0.05, 0.02, 0.24)
+polygon = PackedVector2Array(22, 0, 19.052559, 3.5, 11, 6.0621777, 1.347067e-15, 7, -11, 6.0621777, -19.052559, 3.5, -22, 8.5722445e-16, -19.052559, -3.5, -11, -6.0621777, -4.041201e-15, -7, 11, -6.0621777, 19.052559, -3.5)
+
+[node name="ShCabinet" type="Polygon2D" parent="InteriorProps/01_RugsAndFloor" unique_id=80779825]
+z_index = -6
+position = Vector2(344, 210)
+color = Color(0.1, 0.05, 0.02, 0.24)
+polygon = PackedVector2Array(24, 0, 20.784609, 4, 12, 6.928203, 1.4695276e-15, 8, -12, 6.928203, -20.784609, 4, -24, 9.796851e-16, -20.784609, -4, -12, -6.928203, -4.408583e-15, -8, 12, -6.928203, 20.784609, -4)
+
+[node name="ShBanga" type="Polygon2D" parent="InteriorProps/01_RugsAndFloor" unique_id=34249878]
+z_index = -6
+position = Vector2(18, 166)
+color = Color(0.1, 0.05, 0.02, 0.24)
+polygon = PackedVector2Array(11, 0, 9.526279, 2.5, 5.5, 4.3301272, 6.735335e-16, 5, -5.5, 4.3301272, -9.526279, 2.5, -11, 6.123032e-16, -9.526279, -2.5, -5.5, -4.3301272, -2.0206005e-15, -5, 5.5, -4.3301272, 9.526279, -2.5)
+
+[node name="ShPlant" type="Polygon2D" parent="InteriorProps/01_RugsAndFloor" unique_id=1191847785]
+z_index = -6
+position = Vector2(262, 210)
+color = Color(0.1, 0.05, 0.02, 0.24)
+polygon = PackedVector2Array(11, 0, 9.526279, 2.5, 5.5, 4.3301272, 6.735335e-16, 5, -5.5, 4.3301272, -9.526279, 2.5, -11, 6.123032e-16, -9.526279, -2.5, -5.5, -4.3301272, -2.0206005e-15, -5, 5.5, -4.3301272, 9.526279, -2.5)
+
+[node name="HurriedDepartureClutter" type="Node2D" parent="InteriorProps/01_RugsAndFloor" unique_id=152741045]
+z_index = -5
+
+[node name="ScatteredPapers_Desk" type="Sprite2D" parent="InteriorProps/01_RugsAndFloor/HurriedDepartureClutter" unique_id=568278183]
+z_index = -5
+texture_filter = 1
+position = Vector2(280, 114)
+rotation = 0.2
+scale = Vector2(0.96, 0.96)
+texture = ExtResource("6_xiyq4")
+
+[node name="ScatteredPapers_Floor" type="Sprite2D" parent="InteriorProps/01_RugsAndFloor/HurriedDepartureClutter" unique_id=1339675495]
+z_index = -5
+texture_filter = 1
+position = Vector2(328, 134)
+rotation = -0.32
+scale = Vector2(0.92, 0.92)
+texture = ExtResource("6_xiyq4")
+
+[node name="ScatteredPapers_Bed" type="Sprite2D" parent="InteriorProps/01_RugsAndFloor/HurriedDepartureClutter" unique_id=1423785450]
+z_index = -5
+texture_filter = 1
+position = Vector2(114, 126)
+rotation = 0.14
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("6_xiyq4")
+
+[node name="02_WallDecor" type="Node2D" parent="InteriorProps" unique_id=787350623]
+y_sort_enabled = true
+
+[node name="KitchenRack" type="Sprite2D" parent="InteriorProps/02_WallDecor" unique_id=485650972]
+z_index = -4
+texture_filter = 1
+position = Vector2(22, 30)
+scale = Vector2(0.56, 0.56)
+texture = ExtResource("9_iajvv")
+
+[node name="Garlic" type="Sprite2D" parent="InteriorProps/02_WallDecor" unique_id=18783007]
+z_index = -4
+texture_filter = 1
+position = Vector2(52, 28)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("10_bok8x")
+
+[node name="HangingPlantLeft" type="Sprite2D" parent="InteriorProps/02_WallDecor" unique_id=260638713]
+z_index = -4
+texture_filter = 1
+position = Vector2(74, 20)
+scale = Vector2(0.66, 0.66)
+texture = ExtResource("11_nslb1")
+
+[node name="WinLeft" type="Sprite2D" parent="InteriorProps/02_WallDecor" unique_id=1934913611]
+z_index = -4
+texture_filter = 1
+position = Vector2(98, 24)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("6_dc77l")
+
+[node name="HangingPlantPink" type="Sprite2D" parent="InteriorProps/02_WallDecor" unique_id=1776396992]
+z_index = -4
+texture_filter = 1
+position = Vector2(122, 20)
+scale = Vector2(0.66, 0.66)
+texture = ExtResource("13_4eig3")
+
+[node name="Photo" type="Sprite2D" parent="InteriorProps/02_WallDecor" unique_id=1382474221]
+z_index = -4
+texture_filter = 1
+position = Vector2(146, 26)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("7_83544")
+
+[node name="Painting" type="Sprite2D" parent="InteriorProps/02_WallDecor" unique_id=1405990368]
+z_index = -4
+texture_filter = 1
+position = Vector2(180, 24)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("8_i6q3f")
+
+[node name="Crucifix" type="Sprite2D" parent="InteriorProps/02_WallDecor" unique_id=1372989547]
+z_index = -4
+texture_filter = 1
+position = Vector2(204, 22)
+scale = Vector2(0.66, 0.66)
+texture = ExtResource("16_dxf6l")
+
+[node name="SantoFrame" type="Sprite2D" parent="InteriorProps/02_WallDecor" unique_id=1980763390]
+z_index = -4
+texture_filter = 1
+position = Vector2(220, 24)
+scale = Vector2(0.62, 0.62)
+texture = ExtResource("9_xiyq4")
+
+[node name="WinRight" type="Sprite2D" parent="InteriorProps/02_WallDecor" unique_id=1129134400]
+z_index = -4
+texture_filter = 1
+position = Vector2(288, 24)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("9_bu814")
+
+[node name="PaintingBahay" type="Sprite2D" parent="InteriorProps/02_WallDecor" unique_id=1803879265]
+z_index = -4
+texture_filter = 1
+position = Vector2(326, 24)
+scale = Vector2(0.66, 0.66)
+texture = ExtResource("19_qoiud")
+
+[node name="WallTowels" type="Sprite2D" parent="InteriorProps/02_WallDecor" unique_id=157194408]
+z_index = -4
+texture_filter = 1
+position = Vector2(360, 22)
+scale = Vector2(0.56, 0.56)
+texture = ExtResource("20_el2td")
+
+[node name="03_Furniture" type="Node2D" parent="InteriorProps" unique_id=659799616]
+y_sort_enabled = true
+
+[node name="Bed" type="Sprite2D" parent="InteriorProps/03_Furniture" unique_id=535290424]
+texture_filter = 1
+position = Vector2(54, 104)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("11_bsa5g")
+offset = Vector2(0, -32)
+
+[node name="BasketLaundry" type="Sprite2D" parent="InteriorProps/03_Furniture" unique_id=1279755704]
+texture_filter = 1
+position = Vector2(94, 72)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("22_ickx6")
+offset = Vector2(0, -10)
+
+[node name="Altar" type="Sprite2D" parent="InteriorProps/03_Furniture" unique_id=1479841993]
+texture_filter = 1
+position = Vector2(244, 62)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("12_8ro0e")
+offset = Vector2(0, -24)
+
+[node name="Desk" type="Sprite2D" parent="InteriorProps/03_Furniture" unique_id=643662508]
+texture_filter = 1
+position = Vector2(322, 102)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("13_klv1n")
+offset = Vector2(0, -24)
+
+[node name="StoolDesk" type="Sprite2D" parent="InteriorProps/03_Furniture" unique_id=236906152]
+texture_filter = 1
+position = Vector2(302, 124)
+rotation = 0.3
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("15_vh8dk")
+offset = Vector2(0, -10)
+
+[node name="BooksStack" type="Sprite2D" parent="InteriorProps/03_Furniture" unique_id=385573234]
+texture_filter = 1
+position = Vector2(354, 118)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("26_4ruh1")
+offset = Vector2(0, -10)
+
+[node name="ShelfJars" type="Sprite2D" parent="InteriorProps/03_Furniture" unique_id=611645661]
+texture_filter = 1
+position = Vector2(360, 62)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("16_nd8kj")
+offset = Vector2(0, -24)
+
+[node name="Chest" type="Sprite2D" parent="InteriorProps/03_Furniture" unique_id=247872091]
+texture_filter = 1
+position = Vector2(346, 152)
+scale = Vector2(0.82, 0.82)
+texture = ExtResource("14_w3yy3")
+offset = Vector2(0, -16)
+
+[node name="Cabinet" type="Sprite2D" parent="InteriorProps/03_Furniture" unique_id=1504526198]
+texture_filter = 1
+position = Vector2(344, 214)
+scale = Vector2(0.82, 0.82)
+texture = ExtResource("19_vh8dk")
+offset = Vector2(0, -24)
+
+[node name="Table" type="Sprite2D" parent="InteriorProps/03_Furniture" unique_id=216541435]
+texture_filter = 1
+position = Vector2(182, 148)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("16_5hmik")
+offset = Vector2(0, -24)
+
+[node name="ChairL" type="Sprite2D" parent="InteriorProps/03_Furniture" unique_id=1753848973]
+texture_filter = 1
+position = Vector2(132, 138)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("17_3otp0")
+offset = Vector2(0, -14)
+
+[node name="ChairR" type="Sprite2D" parent="InteriorProps/03_Furniture" unique_id=1715783395]
+texture_filter = 1
+position = Vector2(232, 138)
+rotation = -0.24
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("17_3otp0")
+offset = Vector2(0, -14)
+flip_h = true
+
+[node name="FirewoodInt" type="Sprite2D" parent="InteriorProps/03_Furniture" unique_id=110087226]
+texture_filter = 1
+position = Vector2(22, 212)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("32_2k4gn")
+offset = Vector2(0, -10)
+
+[node name="Kalan" type="Sprite2D" parent="InteriorProps/03_Furniture" unique_id=1672412071]
+texture_filter = 1
+position = Vector2(54, 212)
+scale = Vector2(0.86, 0.86)
+texture = ExtResource("22_nd8kj")
+offset = Vector2(0, -20)
+
+[node name="Counter" type="Sprite2D" parent="InteriorProps/03_Furniture" unique_id=1214409453]
+texture_filter = 1
+position = Vector2(114, 212)
+scale = Vector2(0.86, 0.86)
+texture = ExtResource("19_iajvv")
+offset = Vector2(0, -20)
+
+[node name="MortarPestle" type="Sprite2D" parent="InteriorProps/03_Furniture" unique_id=2074718305]
+texture_filter = 1
+position = Vector2(100, 214)
+scale = Vector2(0.66, 0.66)
+texture = ExtResource("35_lx0le")
+offset = Vector2(0, -28)
+
+[node name="RiceBasketInt" type="Sprite2D" parent="InteriorProps/03_Furniture" unique_id=1669844834]
+texture_filter = 1
+position = Vector2(142, 214)
+scale = Vector2(0.66, 0.66)
+texture = ExtResource("36_0bqer")
+offset = Vector2(0, -10)
+
+[node name="PlantGreen" type="Sprite2D" parent="InteriorProps/03_Furniture" unique_id=766403910]
+texture_filter = 1
+position = Vector2(18, 130)
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("23_dc77l")
+offset = Vector2(0, -14)
+
+[node name="Banga" type="Sprite2D" parent="InteriorProps/03_Furniture" unique_id=1831704479]
+texture_filter = 1
+position = Vector2(18, 170)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("20_nslb1")
+offset = Vector2(0, -14)
+
+[node name="Walis" type="Sprite2D" parent="InteriorProps/03_Furniture" unique_id=179530851]
+texture_filter = 1
+position = Vector2(156, 206)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("21_4eig3")
+offset = Vector2(0, -14)
+
+[node name="SalakotInt" type="Sprite2D" parent="InteriorProps/03_Furniture" unique_id=2002551342]
+texture_filter = 1
+position = Vector2(228, 216)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("40_c6j5r")
+offset = Vector2(0, -10)
+
+[node name="Plant" type="Sprite2D" parent="InteriorProps/03_Furniture" unique_id=330301936]
+texture_filter = 1
+position = Vector2(262, 214)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("22_dxf6l")
+offset = Vector2(0, -14)
+
+[node name="PlantDeskCorner" type="Sprite2D" parent="InteriorProps/03_Furniture" unique_id=1891444820]
+texture_filter = 1
+position = Vector2(368, 98)
+scale = Vector2(0.64, 0.64)
+texture = ExtResource("23_dc77l")
+offset = Vector2(0, -12)
+
+[node name="GlowDeskLamp" type="Sprite2D" parent="InteriorProps/03_Furniture" unique_id=1407568221]
+modulate = Color(1, 1, 1, 0.55)
+z_index = 8
+material = SubResource("CanvasItemMaterial_3otp0")
+position = Vector2(342, 74)
+texture = SubResource("GradientTexture2D_iajvv")
+
+[node name="GlowKalanFire" type="Sprite2D" parent="InteriorProps/03_Furniture" unique_id=1180469297]
+visible = false
+z_index = 8
+material = SubResource("CanvasItemMaterial_nslb1")
+position = Vector2(54, 206)
+texture = SubResource("GradientTexture2D_dxf6l")
+
+[node name="GlowAltarCandle" type="Sprite2D" parent="InteriorProps/03_Furniture" unique_id=2108437532]
+z_index = 8
+material = SubResource("CanvasItemMaterial_qoiud")
+position = Vector2(234, 42)
+texture = SubResource("GradientTexture2D_ickx6")
+
+[node name="RoomBounds" type="StaticBody2D" parent="." unique_id=1009233335]
+
+[node name="NorthWall" type="CollisionShape2D" parent="RoomBounds" unique_id=1242252420]
+position = Vector2(192, 34)
+shape = SubResource("Shape_wall_h")
+
+[node name="SouthWall" type="CollisionShape2D" parent="RoomBounds" unique_id=1345417218]
+position = Vector2(192, 236)
+shape = SubResource("Shape_wall_h")
+
+[node name="WestWall" type="CollisionShape2D" parent="RoomBounds" unique_id=1592160385]
+position = Vector2(6, 120)
+shape = SubResource("Shape_wall_v")
+
+[node name="EastWall" type="CollisionShape2D" parent="RoomBounds" unique_id=783137814]
+position = Vector2(378, 120)
+shape = SubResource("Shape_wall_v")
+
+[node name="BedCollider" type="CollisionShape2D" parent="RoomBounds" unique_id=156198941]
+position = Vector2(54, 80)
+shape = SubResource("Shape_bed")
+
+[node name="DiningCollider" type="CollisionShape2D" parent="RoomBounds" unique_id=46708923]
+position = Vector2(182, 133)
+shape = SubResource("Shape_table")
+
+[node name="DeskCollider" type="CollisionShape2D" parent="RoomBounds" unique_id=958836333]
+position = Vector2(322, 88)
+shape = SubResource("Shape_desk")
+
+[node name="KalanCollider" type="CollisionShape2D" parent="RoomBounds" unique_id=1899003052]
+position = Vector2(92, 202)
+shape = SubResource("Shape_kalan")
+
+[node name="AltarCollider" type="CollisionShape2D" parent="RoomBounds" unique_id=1462044763]
+position = Vector2(244, 52)
+shape = SubResource("Shape_altar")
+
+[node name="ChestCollider" type="CollisionShape2D" parent="RoomBounds" unique_id=79162663]
+position = Vector2(346, 142)
+shape = SubResource("Shape_chest")
+
+[node name="CabinetCollider" type="CollisionShape2D" parent="RoomBounds" unique_id=803806427]
+position = Vector2(344, 204)
+shape = SubResource("Shape_cabinet")
+
+[node name="ExitDoorArea" type="Area2D" parent="." unique_id=1821320124]
+position = Vector2(192, 218)
+
+[node name="Collision" type="CollisionShape2D" parent="ExitDoorArea" unique_id=2106681505]
+shape = SubResource("Shape_exit")
+
+[node name="ExitHint" type="Label" parent="ExitDoorArea" unique_id=1285063225]
+offset_left = -70.0
+offset_top = 4.0
+offset_right = 70.0
+offset_bottom = 20.0
+theme_override_colors/font_color = Color(1, 0.89, 0.48, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.16, 0.12, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 8
+text = "[E] Exit to Farm"
+horizontal_alignment = 1
+
+[node name="MapExplorerPlayer" type="CharacterBody2D" parent="." unique_id=1756484707 instance=ExtResource("3_player")]
+y_sort_enabled = true
+texture_filter = 1
+position = Vector2(192, 190)
+collision_mask = 3
+script = ExtResource("29_lx0le")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=252648056]

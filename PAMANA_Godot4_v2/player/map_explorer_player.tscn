@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://player/map_explorer_player.gd" id="1_ctrl"]
+
+[sub_resource type="RectangleShape2D" id="Rect_feet"]
+size = Vector2(18, 10)
+
+[node name="MapExplorerPlayer" type="CharacterBody2D"]
+y_sort_enabled = true
+script = ExtResource("1_ctrl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 0)
+shape = SubResource("Rect_feet")
+
+[node name="FarmCamera" type="Camera2D" parent="."]
+limit_left = -36
+limit_top = -36
+limit_right = 1060
+limit_bottom = 936
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0

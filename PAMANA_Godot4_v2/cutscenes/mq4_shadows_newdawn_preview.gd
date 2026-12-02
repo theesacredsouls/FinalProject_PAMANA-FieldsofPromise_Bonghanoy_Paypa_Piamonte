@@ -1,0 +1,116 @@
+extends Node
+## Standalone Godot Editor (F6) Preview Launcher for Main Quest 4 ("Shadows Behind NewDawn")
+## Seeds verified MQ3-complete state on MAP 02 Barangay Village so you can preview
+## CS_MQ04_01, CS_MQ04_02, CS_MQ04_03, and CS_MQ04_04 (including Nico's 4 non-graphic memory panels).
+
+var _world: Node2D = null
+var _overlay: CanvasLayer = null
+var _gender: String = "male"
+var _status_lbl: Label = null
+
+
+func _ready() -> void:
+	_build_preview_bar()
+	_reload_world_state()
+
+
+func _build_preview_bar() -> void:
+	_overlay = CanvasLayer.new()
+	_overlay.layer = 60
+	add_child(_overlay)
+
+	var bar := PanelContainer.new()
+	bar.position = Vector2(8, 318)
+	bar.size = Vector2(624, 36)
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color("#102118", 0.94)
+	sb.border_color = Color("#d89a3c")
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(4)
+	sb.content_margin_left = 6
+	sb.content_margin_right = 6
+	sb.content_margin_top = 4
+	sb.content_margin_bottom = 4
+	bar.add_theme_stylebox_override("panel", sb)
+	_overlay.add_child(bar)
+
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 5)
+	bar.add_child(hb)
+
+	var btns := [
+		["CS_MQ04_01", func(): _play_scene("CS_MQ04_01")],
+		["CS_MQ04_02", func(): _play_scene("CS_MQ04_02")],
+		["CS_MQ04_03", func(): _play_scene("CS_MQ04_03")],
+		["CS_MQ04_04", func(): _play_scene("CS_MQ04_04")],
+		["Toggle MC", func(): _toggle_gender()],
+		["Interactive", func(): _hide_bar_for_play()],
+	]
+	for spec: Array in btns:
+		var b := Button.new()
+		b.text = str(spec[0])
+		b.add_theme_font_size_override("font_size", 7)
+		b.pressed.connect(spec[1] as Callable)
+		hb.add_child(b)
+
+	_status_lbl = Label.new()
+	_status_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_status_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_status_lbl.add_theme_font_size_override("font_size", 7)
+	_status_lbl.add_theme_color_override("font_color", Color("#f2d58a"))
+	hb.add_child(_status_lbl)
+
+
+func _reload_world_state() -> void:
+	if _world and is_instance_valid(_world):
+		_world.queue_free()
+		await get_tree().process_frame
+	GameStateManager.setup_mq4_preview_handoff(_gender, "")
+	TimeManager.set_time(5, 540.0, true)
+	var packed := load("res://world/map02_barangay_village.tscn") as PackedScene
+	_world = packed.instantiate() as Node2D
+	add_child(_world)
+	await get_tree().process_frame
+	_update_status("MQ4 Preview Ready (%s + %s)" % [GameStateManager.mc_name, GameStateManager.get_active_guide_name()])
+
+
+func _play_scene(scene_id: String) -> void:
+	await _reload_world_state()
+	QuestManager.record_sq41_corn_planted()
+	if scene_id in ["CS_MQ04_02", "CS_MQ04_03", "CS_MQ04_04"]:
+		QuestManager.commit_cs_mq04_01()
+		QuestManager.record_sq41_grower_ramil()
+		QuestManager.record_sq41_public_notice()
+	if scene_id in ["CS_MQ04_03", "CS_MQ04_04"]:
+		QuestManager.commit_cs_mq04_02()
+		QuestManager.record_sq43_vehicle_log()
+		QuestManager.commit_sq43_comparison()
+	if scene_id == "CS_MQ04_04":
+		QuestManager.commit_cs_mq04_03()
+	var dir := _world.get_node_or_null("MQ4CutsceneDirector") as MQ4CutsceneDirector
+	if dir == null:
+		dir = MQ4CutsceneDirector.new()
+		dir.name = "MQ4CutsceneDirector"
+		_world.add_child(dir)
+		var p_node := _world.get_node_or_null("MapExplorerPlayer") as MapExplorerPlayer
+		var hud := _world.get("_hud") as Map01AHud
+		var npc_coord := _world.get("_npc_coord") as NpcSceneCoordinator
+		dir.bind_world(_world, p_node, hud, npc_coord)
+	if dir:
+		dir.request_scene(scene_id, true)
+		_update_status("Playing %s" % scene_id)
+
+
+func _toggle_gender() -> void:
+	_gender = "female" if _gender == "male" else "male"
+	_reload_world_state()
+
+
+func _hide_bar_for_play() -> void:
+	if _overlay:
+		_overlay.visible = false
+
+
+func _update_status(txt: String) -> void:
+	if _status_lbl:
+		_status_lbl.text = txt

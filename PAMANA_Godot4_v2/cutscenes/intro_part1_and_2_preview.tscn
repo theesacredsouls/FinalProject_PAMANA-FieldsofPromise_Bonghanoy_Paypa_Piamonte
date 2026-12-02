@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://cutscenes/intro_part1_and_2_preview.gd" id="1_preview"]
+
+[node name="IntroPart1And2Preview" type="Node"]
+script = ExtResource("1_preview")

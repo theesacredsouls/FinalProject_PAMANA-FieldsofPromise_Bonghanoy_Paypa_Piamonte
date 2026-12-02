@@ -1,0 +1,28 @@
+{
+    "project":  "PAMANA_Godot4_v2",
+    "map":  "MAP 02 — Barangay Village \u0026 Barangay Hall Interior",
+    "source_directory":  "C:\\Users\\ADMIN\\Documents\\Pamana Game Assets\\2nd Map Assets",
+    "total_sliced_pngs":  232,
+    "skipped_files":  [
+                          "Category 11 Rice Paddies Gardens \u0026 Irrigation\\MAP 01A — Full Base Land \u0026 Terrain Foundation.png"
+                      ],
+    "terrain_foundation_slot":  "res://art/map02/01_terrain/map02_terrain_foundation.png",
+    "categories":  {
+                       "01_terrain":  17,
+                       "02_roads_plaza":  11,
+                       "03_buildings":  10,
+                       "04_mercado_props":  18,
+                       "05_pandayan_props":  13,
+                       "06_barangay_hall_props":  14,
+                       "07_plaza":  16,
+                       "08_vegetation":  38,
+                       "09_fences_gates":  13,
+                       "10_household_props":  11,
+                       "11_paddies_gardens":  21,
+                       "12_signage":  26,
+                       "13_story_interactive":  9,
+                       "14_barangay_interior":  1,
+                       "14_barangay_interior\\modular":  12,
+                       "15_reference":  2
+                   }
+}

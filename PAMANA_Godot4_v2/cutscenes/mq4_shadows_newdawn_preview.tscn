@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://cutscenes/mq4_shadows_newdawn_preview.gd" id="1"]
+
+[node name="MQ4ShadowsNewDawnPreview" type="Node"]
+script = ExtResource("1")
